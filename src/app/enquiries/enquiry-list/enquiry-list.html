@@ -1,0 +1,57 @@
+<app-navbar></app-navbar>
+
+<div class="page">
+  <div class="container">
+
+    <div class="page-header">
+      <h1 class="page-title">My Enquiries</h1>
+      <p class="page-sub">Track all your property enquiries here.</p>
+    </div>
+
+    <div *ngIf="loading" class="state-msg">
+      <div class="spinner"></div>
+      <p>Loading your enquiries...</p>
+    </div>
+
+    <div *ngIf="!loading && enquiries.length === 0" class="empty-state">
+      <div class="empty-icon">
+        <svg width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      </div>
+      <h3 class="empty-title">No enquiries yet</h3>
+      <p class="empty-sub">Browse listings and connect with owners directly.</p>
+      <a routerLink="/listings" class="browse-btn">Browse listings</a>
+    </div>
+
+    <div class="enquiries-list" *ngIf="!loading && enquiries.length > 0">
+      <div class="enquiry-card" *ngFor="let enquiry of enquiries">
+        <div class="enquiry-left">
+          <div class="enquiry-icon">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </div>
+          <div class="enquiry-info">
+            <div class="enquiry-title">{{ enquiry.listingTitle }}</div>
+            <div class="enquiry-location">
+              <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              {{ enquiry.area }}, Pune
+            </div>
+            <div class="enquiry-price">₹{{ enquiry.price | number }}/mo</div>
+          </div>
+        </div>
+
+        <div class="enquiry-right">
+          <span class="connection-type" [class.direct]="enquiry.connectionType === 'DIRECT'">
+            {{ enquiry.connectionType === 'DIRECT' ? 'Direct' : 'Assisted' }}
+          </span>
+          <span class="status-badge" [class]="'status-' + enquiry.status?.toLowerCase()">
+            {{ enquiry.status }}
+          </span>
+          <div class="owner-contact" *ngIf="enquiry.connectionType === 'DIRECT'">
+            <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13.4 19.79 19.79 0 0 1 1.61 4.83 2 2 0 0 1 3.6 2.63h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 10.2a16 16 0 0 0 6 6l.96-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.39 17.5z"/></svg>
+            {{ enquiry.ownerPhone }}
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>

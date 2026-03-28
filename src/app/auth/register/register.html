@@ -1,0 +1,73 @@
+<div class="auth-page">
+  <div class="overlay"></div>
+
+  <div class="brand-panel">
+    <div class="hexagon-border">
+      <h1 class="brand-name">OPEN DOOR</h1>
+      <p class="brand-tagline">Discover Pune's finest homes, directly<br>from verified owners. Zero Brokerage.</p>
+    </div>
+  </div>
+
+  <div class="auth-panel">
+    <div class="auth-card">
+      <h2 class="auth-title">Create Your Premium Account</h2>
+      <p class="auth-subtitle">Join thousands of Pune residents finding direct owner homes.</p>
+
+      <div class="form-group">
+        <label>Full Name</label>
+        <div class="input-wrap">
+          <span class="input-icon">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+          </span>
+          <input type="text" [(ngModel)]="name" placeholder="John Doe" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Indian Mobile</label>
+        <div class="input-wrap phone-wrap">
+          <span class="phone-prefix">🇮🇳 +91</span>
+          <input type="tel" [(ngModel)]="phone" placeholder="9999999999" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Email Address</label>
+        <div class="input-wrap">
+          <span class="input-icon">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
+          </span>
+          <input type="email" [(ngModel)]="email" placeholder="you@example.com" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Password</label>
+        <div class="input-wrap">
+          <span class="input-icon">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </span>
+          <input type="password" [(ngModel)]="password" placeholder="••••••••" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>I am a</label>
+        <div class="role-toggle">
+          <button [class.active]="role === 'TENANT'" (click)="role = 'TENANT'">Tenant</button>
+          <button [class.active]="role === 'OWNER'" (click)="role = 'OWNER'">Owner</button>
+        </div>
+      </div>
+
+      <div class="error-msg" *ngIf="error">{{ error }}</div>
+
+      <button class="cta-btn" (click)="register()" [disabled]="loading">
+        {{ loading ? 'CREATING ACCOUNT...' : 'GET FREE PREMIUM ACCESS' }}
+      </button>
+
+      <p class="auth-footer">
+        Already a member? <a routerLink="/login">Sign In</a>
+      </p>
+    </div>
+  </div>
+</div>

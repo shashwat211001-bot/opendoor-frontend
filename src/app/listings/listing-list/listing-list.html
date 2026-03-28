@@ -1,0 +1,94 @@
+<app-navbar></app-navbar>
+
+<div class="page">
+
+  <div class="hero">
+    <div class="overlay"></div>
+    <div class="hero-dots"></div>
+    <div class="hero-content">
+      <h1 class="hero-title">Find Your Home in Pune</h1>
+      <p class="hero-sub">No brokers. No fees. Direct from owners.</p>
+      <div class="search-box">
+        <div class="search-input-wrap">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          <input
+            type="text"
+            [(ngModel)]="search"
+            (ngModelChange)="applyFilters()"
+            placeholder="Search by area — Kothrud, Baner, Aundh..."
+          />
+        </div>
+        <select [(ngModel)]="bhk" (ngModelChange)="applyFilters()">
+          <option value="">Any BHK</option>
+          <option value="1">1 BHK</option>
+          <option value="2">2 BHK</option>
+          <option value="3">3 BHK</option>
+          <option value="4">4+ BHK</option>
+        </select>
+        <select [(ngModel)]="maxRent" (ngModelChange)="applyFilters()">
+          <option value="">Any budget</option>
+          <option value="10000">Under ₹10k</option>
+          <option value="20000">Under ₹20k</option>
+          <option value="30000">Under ₹30k</option>
+          <option value="50000">Under ₹50k</option>
+        </select>
+        <button class="search-btn" (click)="applyFilters()">Search</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="listings-section">
+    <div class="container">
+
+      <div class="results-header">
+        <div class="results-left">
+          <span class="results-count">{{ filtered.length }} properties found</span>
+          <button class="clear-btn" *ngIf="search || bhk || maxRent" (click)="clearFilters()">Clear filters</button>
+        </div>
+        <span class="results-sub">Pune · No brokerage</span>
+      </div>
+
+      <div *ngIf="loading" class="state-msg">
+        <div class="spinner"></div>
+        <p>Finding the best homes for you...</p>
+      </div>
+
+      <div *ngIf="!loading && filtered.length === 0" class="state-msg">
+        <p>No listings found. Try adjusting your filters.</p>
+      </div>
+
+      <div class="grid" *ngIf="!loading && filtered.length > 0">
+        <a class="card" *ngFor="let listing of filtered" [routerLink]="['/listings', listing.id]">
+          <div class="card-img">
+            <img *ngIf="listing.imageUrl" [src]="listing.imageUrl" alt="listing" />
+            <div *ngIf="!listing.imageUrl" class="card-img-placeholder">
+              <svg width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            </div>
+            <span class="connection-badge direct">Direct contact</span>
+          </div>
+          <div class="card-body">
+            <div class="card-price">₹{{ listing.price | number }}<span>/mo</span></div>
+            <div class="card-title">{{ listing.title }}</div>
+            <div class="card-location">
+              <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              {{ listing.area }}, Pune
+            </div>
+            <div class="card-tags">
+              <span class="tag">{{ listing.bhk }} BHK</span>
+              <span class="tag">{{ listing.furnished ? 'Furnished' : 'Unfurnished' }}</span>
+            </div>
+            <div class="card-footer">
+              <div class="owner-info">
+                <div class="avatar">{{ listing.ownerName?.charAt(0) }}</div>
+                <span class="owner-name">{{ listing.ownerName }}</span>
+              </div>
+              <button class="enquire-btn" (click)="$event.preventDefault()">Enquire</button>
+            </div>
+          </div>
+        </a>
+      </div>
+
+    </div>
+  </div>
+
+</div>

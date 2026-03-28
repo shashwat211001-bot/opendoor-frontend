@@ -1,0 +1,106 @@
+<app-navbar></app-navbar>
+
+<div class="page">
+  <div *ngIf="loading" class="state-msg">
+    <div class="spinner"></div>
+    <p>Loading property details...</p>
+  </div>
+
+  <div *ngIf="!loading && listing">
+    <div class="hero-img">
+      <img *ngIf="listing.imageUrl" [src]="listing.imageUrl" alt="listing" />
+      <div *ngIf="!listing.imageUrl" class="hero-placeholder">
+        <svg width="48" height="48" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span>No photo available</span>
+      </div>
+      <a routerLink="/listings" class="back-btn">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        Back to listings
+      </a>
+    </div>
+
+    <div class="container">
+      <div class="layout">
+
+        <div class="main">
+          <div class="title-row">
+            <div>
+              <h1 class="title">{{ listing.title }}</h1>
+              <div class="location">
+                <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                {{ listing.area }}, Pune
+              </div>
+            </div>
+            <div class="price-block">
+              <div class="price">₹{{ listing.price | number }}</div>
+              <div class="price-sub">per month</div>
+            </div>
+          </div>
+
+          <div class="tags">
+            <span class="tag">{{ listing.bhk }} BHK</span>
+            <span class="tag">{{ listing.furnished ? 'Furnished' : 'Unfurnished' }}</span>
+            <span class="tag">{{ listing.city }}</span>
+            <span class="tag direct">Direct contact</span>
+          </div>
+
+          <div class="section">
+            <h3 class="section-title">About this property</h3>
+            <p class="description">{{ listing.description || 'No description provided.' }}</p>
+          </div>
+
+          <div class="section" *ngIf="listing.ownerRules">
+            <h3 class="section-title">Owner rules</h3>
+            <p class="description">{{ listing.ownerRules }}</p>
+          </div>
+        </div>
+
+        <div class="sidebar">
+          <div class="owner-card" *ngIf="!isOwner">
+            <div class="owner-header">
+              <div class="owner-avatar">{{ listing.ownerName?.charAt(0) }}</div>
+              <div>
+                <div class="owner-name">{{ listing.ownerName }}</div>
+                <div class="owner-label">Property owner</div>
+              </div>
+            </div>
+
+            <div *ngIf="!enquirySuccess">
+              <div class="connection-label">How would you like to connect?</div>
+              <div class="connection-options">
+                <button [class.active]="connectionType === 'DIRECT'"
+                        (click)="connectionType = 'DIRECT'" class="conn-btn">
+                  <span class="conn-title">Direct contact</span>
+                  <span class="conn-sub">Get owner's number instantly</span>
+                </button>
+                <button [class.active]="connectionType === 'MANAGED'"
+                        (click)="connectionType = 'MANAGED'" class="conn-btn">
+                  <span class="conn-title">Agent assisted</span>
+                  <span class="conn-sub">Our team will connect you</span>
+                </button>
+              </div>
+
+              <div class="error-msg" *ngIf="enquiryError">{{ enquiryError }}</div>
+
+              <button class="enquire-btn" (click)="sendEnquiry()" [disabled]="enquiryLoading">
+                {{ enquiryLoading ? 'Sending...' : 'Send enquiry' }}
+              </button>
+            </div>
+
+            <div class="success-msg" *ngIf="enquirySuccess">
+              <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              Enquiry sent successfully! The owner will be in touch soon.
+            </div>
+          </div>
+
+          <div class="owner-card" *ngIf="isOwner">
+            <div class="owner-badge">Your listing</div>
+            <p class="owner-note">This is your property listing. Tenants can enquire directly.</p>
+            <button class="delete-btn" (click)="deleteListing()">Delete listing</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>

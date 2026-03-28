@@ -1,0 +1,98 @@
+<app-navbar></app-navbar>
+
+<div class="page">
+  <div class="container">
+
+    <div class="page-header">
+      <a routerLink="/listings" class="back-link">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        Back to listings
+      </a>
+      <h1 class="page-title">List your property</h1>
+      <p class="page-sub">Reach verified tenants directly — no brokers involved.</p>
+    </div>
+
+    <div class="form-card">
+      <div class="form-section">
+        <div class="section-label">Basic details</div>
+
+        <div class="form-group">
+          <label>Title <span class="req">*</span></label>
+          <div class="input-wrap">
+            <input type="text" [(ngModel)]="form.title" placeholder="e.g. Spacious 2BHK in Koregaon Park" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Area <span class="req">*</span></label>
+            <div class="input-wrap">
+              <input type="text" [(ngModel)]="form.area" placeholder="e.g. Kothrud" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>City <span class="req">*</span></label>
+            <div class="input-wrap">
+              <input type="text" [(ngModel)]="form.city" placeholder="e.g. Pune" />
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Monthly rent (₹) <span class="req">*</span></label>
+            <div class="input-wrap">
+              <input type="number" [(ngModel)]="form.price" placeholder="e.g. 15000" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>BHK</label>
+            <div class="input-wrap">
+              <select [(ngModel)]="form.bhk">
+                <option [value]="1">1 BHK</option>
+                <option [value]="2">2 BHK</option>
+                <option [value]="3">3 BHK</option>
+                <option [value]="4">4+ BHK</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Furnishing</label>
+          <div class="toggle-row">
+            <button [class.active]="form.furnished === false" (click)="form.furnished = false">Unfurnished</button>
+            <button [class.active]="form.furnished === true" (click)="form.furnished = true">Furnished</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="form-section">
+        <div class="section-label">More info</div>
+
+        <div class="form-group">
+          <label>Description</label>
+          <div class="input-wrap">
+            <textarea [(ngModel)]="form.description" placeholder="Describe the property — floor, sunlight, nearby landmarks..." rows="4"></textarea>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Owner rules</label>
+          <div class="input-wrap">
+            <textarea [(ngModel)]="form.ownerRules" placeholder="e.g. No pets, no smoking, vegetarians preferred..." rows="3"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="error-msg" *ngIf="error">{{ error }}</div>
+
+      <button class="submit-btn" (click)="submit()" [disabled]="loading">
+        {{ loading ? 'Publishing...' : 'Publish listing' }}
+      </button>
+    </div>
+
+  </div>
+</div>
